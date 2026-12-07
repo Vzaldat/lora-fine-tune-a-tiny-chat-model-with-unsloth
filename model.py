@@ -155,11 +155,26 @@ def run_sft_training(trainer):
     Trainoutput = trainer.train()
     return Trainoutput.training_loss
 
-# Step 18 - switch_to_inference_mode (not yet solved)
-# TODO: implement
+# Step 18 - switch_to_inference_mode
+def switch_to_inference_mode(model):
+    """Switch the LoRA-tuned model into Unsloth's fast inference mode and return it."""
+    # TODO: call the Unsloth helper that prepares the model for fast generation
+    FastLanguageModel.for_inference(model)
+    return model
 
-# Step 19 - build_chat_prompt (not yet solved)
-# TODO: implement
+# Step 19 - build_chat_prompt
+def build_chat_prompt(tokenizer, instruction):
+    """Return a chat-template prompt string ready for assistant generation."""
+    # TODO: wrap the instruction as a user turn and produce the assistant-generation prompt string
+    messages = [
+        {"role" : "user", "content" : instruction}
+    ]
+    prompt_text = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True
+    )
+    return prompt_text
 
 # Step 20 - generate_reply (not yet solved)
 # TODO: implement
